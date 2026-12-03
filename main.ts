@@ -8,6 +8,12 @@ import { join } from "node:path";
 
 const ENTRY = "Bounty Rulings & Last-Minute Panic Submissions";
 
+// The bounty gate rejects an entry that is empty or over 140 characters,
+// so refuse to write one instead of shipping a bad file.
+if (ENTRY.length === 0 || ENTRY.length > 140) {
+  throw new Error(`entry is ${ENTRY.length} chars; limit is 140`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
